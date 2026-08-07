@@ -114,10 +114,10 @@ export function Hero() {
         <p className="mt-6 max-w-2xl text-sm leading-7 text-fg-muted sm:text-base md:mt-8 md:leading-8">
           A third-year Information Science student at{" "}
           <span className="text-fg">Dayananda Sagar College of Engineering</span>, Bengaluru.
-          I gravitate toward problems that are hard to get right — a desktop viewer for 3D
-          medical scans, an AI code editor that runs Node.js in the browser. Mostly I care
-          about the unglamorous parts: correctness, performance, and code that still reads
-          well six months later.
+          I gravitate toward problems that are hard to get right — a monitor that catches LLM
+          quality drift before users do, an AI code editor that runs Node.js in the browser.
+          Mostly I care about the unglamorous parts: correctness, performance, and code that
+          still reads well six months later.
         </p>
 
         <div className="mt-9 flex flex-wrap items-center gap-3 md:mt-11">

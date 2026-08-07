@@ -14,7 +14,7 @@ export function Projects() {
         <SectionHeading
           eyebrow="Selected Work"
           title="Projects"
-          description="Things I built end to end — from volume rendering pipelines to an IDE that runs Node.js in the browser."
+          description="Things I built end to end — from statistical drift detection for LLMs to an IDE that runs Node.js in the browser."
         />
 
         <div className="mt-12 space-y-6 md:mt-16">

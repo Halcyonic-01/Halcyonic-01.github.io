@@ -15,7 +15,7 @@ export const openSource: OpenSourceItem[] = [
     href: "https://github.com/InternetHealthReport",
     stack: ["Python", "OS & File System", "Error Handling"],
     summary:
-      "Fixed a cross-platform crawler crash and hardened RFC 3339 timestamp parsing.",
+      "An open-source internet measurement platform used by researchers to track global network health.",
     bullets: [
       "Resolved a cross-platform crash in the crawler's create_tmp_dir() method where os.remove() failed on directories — replaced it with shutil.rmtree() and introduced a remove=False default so crawlers can safely reuse cached data on macOS and Linux.",
       "Fixed fragile RFC 3339 Nano timestamp parsing in the Alice Looking Glass crawler that failed on Go's 9-digit nanosecond format, handling varying fractional-second lengths, missing fractions and Z/offset suffixes — verified across 5 edge-case tests.",
@@ -26,9 +26,9 @@ export const openSource: OpenSourceItem[] = [
     project: "OneBusAway",
     org: "Open Transit Software Foundation",
     href: "https://github.com/OneBusAway",
-    stack: ["Docker", "DevOps", "Infrastructure"],
+    stack: ["Go", "Docker", "Infrastructure"],
     summary:
-      "Improved container observability so health-check failures surface in logs.",
+      "An open-source real-time transit platform used by public transportation agencies.",
     bullets: [
       "Removed the -q (quiet) flag from wget in Docker health-check commands, letting failure diagnostics surface in container logs and reducing debugging friction across production and CI environments.",
     ],
@@ -40,7 +40,7 @@ export const openSource: OpenSourceItem[] = [
     href: "https://github.com/invesalius/invesalius3",
     stack: ["Python", "i18n", "Neuronavigation"],
     summary:
-      "Traced a silent runtime crash in a medical imaging neuronavigation workflow.",
+      "An open-source medical imaging application used for 3D reconstruction and neuronavigation.",
     bullets: [
       "Diagnosed and resolved a NameError crash in the neuronavigation workflow: surface_geometry.py used the internationalization function without importing it, causing a silent runtime failure during smoothed scalp-surface updates. Added the missing `from invesalius.i18n import tr` import, consistent with 40+ other files in the codebase.",
     ],
@@ -61,15 +61,22 @@ export type Project = {
 export const projects: Project[] = [
   {
     eyebrow: "Featured Project",
-    title: "Medical Slice Viewer",
+    title: "DriftScope — LLM Quality Monitor",
     description:
-      "A desktop medical imaging viewer for loading and inspecting 3D volumes from NIfTI (.nii, .nii.gz) and DICOM series, with synchronized orthogonal slice views — axial, coronal and sagittal.",
-    stack: ["Python", "PyQt6", "VTK", "ITK", "nibabel", "NumPy", "SciPy"],
-    repo: "https://github.com/Halcyonic-01/Medical_Slice_Viewer",
+      "A full-stack LLM quality monitoring platform with a FastAPI backend and a PostgreSQL store of versioned golden test cases, combining embedding cosine similarity with an LLM-as-judge for composite quality scoring.",
+    stack: [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "Docker",
+      "SciPy",
+      "Sentence-BERT",
+    ],
+    repo: "https://github.com/Halcyonic-01/DriftScope",
     highlights: [
-      "Crosshair navigation across all three slice views with real-time synchronization and window/level contrast controls for accurate diagnostic inspection.",
-      "ROI annotation tools with add/remove support and JSON-based save/load persistence for structured region-of-interest workflows.",
-      "Demo mode with synthetic sample volumes, plus a modular architecture separating core, I/O, UI, annotation and utility layers.",
+      "Statistical drift detector using Mann-Whitney U tests and Cohen's d effect size over rolling score distributions, flagging model regressions with statistical rigour rather than fixed thresholds.",
+      "Nightly provider-change canary using SBERT centroid tracking to catch silent model swaps behind a fixed API name, with email alerting via smtplib.",
+      "GitHub Actions CI/CD quality gate that blocks PRs on composite score regressions, plus Prometheus/Grafana observability across a Dockerized multi-service stack (API, Postgres, Prometheus, Grafana).",
     ],
   },
   {
@@ -134,7 +141,7 @@ export const skills: { group: string; items: string[] }[] = [
   },
   {
     group: "Tools & Infra",
-    items: ["Docker", "Kubernetes", "Terraform", "Jenkins", "MySQL"],
+    items: ["Docker", "Kubernetes", "Terraform", "Git", "MySQL"],
   },
 ];
 
