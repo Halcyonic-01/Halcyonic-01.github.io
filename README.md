@@ -41,14 +41,14 @@ npm run build
 npm start
 ```
 
-Visit http://localhost:3000. Next.js exports directory-index routes (including `/resume/`) and serves the local avatar, fonts and JavaScript bundles as static assets. GitHub Pages manages HTTP response headers. `NEXT_PUBLIC_SITE_URL` overrides the canonical URL for other hosting environments.
+Visit http://localhost:3000. Next.js exports directory-index routes and serves the local résumé PDF, avatar, fonts and JavaScript bundles as static assets. GitHub Pages manages HTTP response headers. `NEXT_PUBLIC_SITE_URL` overrides the canonical URL for other hosting environments.
 
 ## Notes / things to personalise
 
 - **Avatar** is loaded from `public/avatar.jpg` in the About section.
 - **Projects** link to their GitHub repositories and display the architecture defined in `src/lib/data.ts`. Add a project with its architecture to the `projects` array.
 - **Pull request status** is a verified snapshot. Update the status and verification date when refreshing contribution information.
-- **Résumé** is a print-friendly summary at `/resume/`, generated from portfolio content.
+- **Résumé** is the original PDF at `public/KUSHAGRA_SINGH_RESUME.pdf`. All résumé links point to it, and the old `/resume/` route forwards to the PDF. Replace this file when updating the résumé.
 - **Playground** is a client-side simulation with no connection to live infrastructure.
 - **OG image**: add `src/app/opengraph-image.png` (1200×630) and Next.js will wire it up
   automatically.

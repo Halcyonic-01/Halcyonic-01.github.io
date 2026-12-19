@@ -30,8 +30,8 @@ const commands = {
     label: "Launch playground",
   },
   resume: {
-    text: "View the résumé summary compiled from verified portfolio information.",
-    href: "/resume/",
+    text: "View my résumé (PDF).",
+    href: site.resume,
     label: "Open résumé",
   },
   contact: {

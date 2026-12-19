@@ -41,6 +41,7 @@ jobs:
         run: |
           test -s out/index.html
           test -s out/resume/index.html
+          test -s out/KUSHAGRA_SINGH_RESUME.pdf
           test -s out/404.html
           test -s out/avatar.jpg
           test -s out/icon.svg

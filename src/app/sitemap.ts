@@ -11,6 +11,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 1,
     },
-    { url: `${site.url}/resume/`, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${site.url}${site.resume}`, changeFrequency: "monthly", priority: 0.7 },
   ];
 }

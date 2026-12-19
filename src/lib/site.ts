@@ -16,6 +16,7 @@ export const site = {
   location: "Bengaluru, Karnataka, India",
   email: "skushagra589@gmail.com",
   phone: "+91 95802 03565",
+  resume: "/KUSHAGRA_SINGH_RESUME.pdf",
   url: (
     process.env.NEXT_PUBLIC_SITE_URL ??
     vercelUrl ??

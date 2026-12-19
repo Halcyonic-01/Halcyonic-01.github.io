@@ -44,7 +44,7 @@ export function Contact() {
             <a href={site.socials.discord} target="_blank" rel="noreferrer">
               <DiscordIcon /> Discord <ArrowUpRight />
             </a>
-            <a href="/resume/">
+            <a href={site.resume}>
               Résumé <ArrowUpRight />
             </a>
           </div>
