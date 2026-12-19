@@ -12,7 +12,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Résumé",
   description: `Résumé of ${site.name}, software engineer and open-source contributor.`,
-  alternates: { canonical: "/resume" },
+  alternates: { canonical: "/resume/" },
 };
 
 export default function Resume() {

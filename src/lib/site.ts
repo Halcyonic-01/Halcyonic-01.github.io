@@ -2,9 +2,8 @@
  * Single source of truth for personal / deployment details.
  *
  * NOTE: `url` is used for canonical links, sitemap and Open Graph tags.
- * On Vercel it falls back to the deployment URL automatically, but set
- * NEXT_PUBLIC_SITE_URL in the project's Environment Variables to your final
- * domain so canonical URLs are stable across preview and production.
+ * The Pages workflow supplies the public site URL at build time. Set
+ * NEXT_PUBLIC_SITE_URL when exporting for another host.
  */
 
 const vercelUrl = process.env.NEXT_PUBLIC_VERCEL_URL
@@ -17,7 +16,11 @@ export const site = {
   location: "Bengaluru, Karnataka, India",
   email: "skushagra589@gmail.com",
   phone: "+91 95802 03565",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? vercelUrl ?? "http://localhost:3000",
+  url: (
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    vercelUrl ??
+    "https://halcyonic-01.github.io"
+  ).replace(/\/+$/, ""),
   description:
     "Kushagra Singh — Software engineer and open-source contributor interested in DevOps, platform engineering, Kubernetes and cloud infrastructure. Explore Chronicle, DriftScope, Editon and upstream CNCF contributions.",
   socials: {

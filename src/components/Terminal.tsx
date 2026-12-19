@@ -31,7 +31,7 @@ const commands = {
   },
   resume: {
     text: "View the résumé summary compiled from verified portfolio information.",
-    href: "/resume",
+    href: "/resume/",
     label: "Open résumé",
   },
   contact: {

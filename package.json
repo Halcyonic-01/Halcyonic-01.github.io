@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
+    "start": "serve out --listen 3000",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit"
   },
@@ -21,6 +21,7 @@
     "@types/react-dom": "^19.1.7",
     "eslint": "^9.32.0",
     "eslint-config-next": "^16.2.12",
+    "serve": "^14.2.8",
     "tailwindcss": "^4.1.11",
     "typescript": "^5.8.3"
   }

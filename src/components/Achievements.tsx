@@ -32,7 +32,7 @@ export function Achievements() {
                 right, and care about performance, maintainability and software
                 that lasts.
               </p>
-              <a className="text-link" href="/resume">
+              <a className="text-link" href="/resume/">
                 View résumé <ArrowUpRight />
               </a>
             </div>

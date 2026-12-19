@@ -6,7 +6,7 @@ Personal portfolio built with **Next.js 16 (App Router)**, **React 19**, **TypeS
 ## Local development
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
@@ -15,8 +15,8 @@ Open http://localhost:3000.
 | Script              | What it does                       |
 | ------------------- | ---------------------------------- |
 | `npm run dev`       | Dev server                         |
-| `npm run build`     | Production build                   |
-| `npm start`         | Serve the production build         |
+| `npm run build`     | Export production files to `out/`                   |
+| `npm start`         | Serve `out/` locally         |
 | `npm run lint`      | ESLint (next/core-web-vitals)      |
 | `npm run typecheck` | `tsc --noEmit`                     |
 
@@ -27,31 +27,28 @@ Core portfolio content lives in two files:
 - `src/lib/site.ts` — name, role, email, social links, nav items
 - `src/lib/data.ts` — open-source contributions and PR links, project architecture, achievements, skills, education
 
-## Deploying to Vercel
+## GitHub Pages deployment
 
-1. Push this folder to a GitHub repository.
-2. In Vercel, **Add New → Project** and import the repo. Framework preset is detected as
-   Next.js; leave the build command, output directory and install command on their defaults.
-3. Add one environment variable so canonical URLs, `sitemap.xml` and Open Graph tags point at
-   your real domain:
+The site is published at [halcyonic-01.github.io](https://halcyonic-01.github.io/).
 
-   | Name                   | Value                          | Environments |
-   | ---------------------- | ------------------------------ | ------------ |
-   | `NEXT_PUBLIC_SITE_URL` | `https://your-domain.vercel.app` | Production   |
+Every push to `main` triggers the [Pages workflow](.github/workflows/nextjs.yml), which installs locked dependencies, runs `next build`, verifies the static files and deploys the `out/` directory. The repository's **Settings → Pages → Build and deployment → Source** is set to **GitHub Actions**.
 
-   If it's unset, the app falls back to the Vercel deployment URL, then to
-   `http://localhost:3000` — the build still succeeds either way.
-4. Deploy.
+To preview the same static export locally:
 
-Everything is statically prerendered, so it runs on Vercel's CDN with no serverless
-functions and no external API calls at runtime.
+```bash
+npm ci
+npm run build
+npm start
+```
+
+Visit http://localhost:3000. Next.js exports directory-index routes (including `/resume/`) and serves the local avatar, fonts and JavaScript bundles as static assets. GitHub Pages manages HTTP response headers. `NEXT_PUBLIC_SITE_URL` overrides the canonical URL for other hosting environments.
 
 ## Notes / things to personalise
 
 - **Avatar** is loaded from `public/avatar.jpg` in the About section.
 - **Projects** link to their GitHub repositories and display the architecture defined in `src/lib/data.ts`. Add a project with its architecture to the `projects` array.
 - **Pull request status** is a verified snapshot. Update the status and verification date when refreshing contribution information.
-- **Résumé** is a print-friendly summary at `/resume`, generated from portfolio content.
+- **Résumé** is a print-friendly summary at `/resume/`, generated from portfolio content.
 - **Playground** is a client-side simulation with no connection to live infrastructure.
 - **OG image**: add `src/app/opengraph-image.png` (1200×630) and Next.js will wire it up
   automatically.
