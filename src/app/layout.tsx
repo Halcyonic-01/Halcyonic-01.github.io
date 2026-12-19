@@ -1,16 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import localFont from "next/font/local";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const inter = Inter({
-  subsets: ["latin"],
+const inter = localFont({
+  src: "./fonts/Inter.woff2",
+  weight: "100 900",
   variable: "--font-inter",
   display: "swap",
 });
 
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
+const spaceGrotesk = localFont({
+  src: "./fonts/SpaceGrotesk.woff2",
+  weight: "300 700",
   variable: "--font-space-grotesk",
   display: "swap",
 });
@@ -26,6 +28,11 @@ export const metadata: Metadata = {
     "Kushagra Singh",
     "Software Engineer",
     "Open Source",
+    "DevOps",
+    "Platform Engineering",
+    "Kubernetes",
+    "Cloud Infrastructure",
+    "CNCF",
     "Next.js",
     "Python",
     "Go",
@@ -60,7 +67,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#06030c",
+  themeColor: "#080d12",
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
@@ -73,25 +80,23 @@ const jsonLd = {
   jobTitle: site.role,
   email: site.email,
   url: site.url,
-  address: { "@type": "PostalAddress", addressLocality: "Bengaluru", addressCountry: "IN" },
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Bengaluru",
+    addressCountry: "IN",
+  },
   sameAs: [site.socials.github, site.socials.linkedin, site.socials.discord],
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`}>
-      <head>
-        {/* Scroll-reveal starts hidden and is switched on by JS — without it,
-            every revealed section would stay invisible. */}
-        <noscript>
-          <style>{".reveal{opacity:1 !important;transform:none !important}"}</style>
-        </noscript>
-      </head>
       <body>
-        <a
-          href="#top"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-accent-600 focus:px-4 focus:py-2 focus:text-sm focus:text-white"
-        >
+        <a href="#top" className="skip-link">
           Skip to content
         </a>
         {children}

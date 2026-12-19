@@ -1,32 +1,18 @@
 import { Reveal } from "./Reveal";
 
-type Props = {
-  eyebrow?: string;
-  title: string;
-  description?: string;
-  align?: "left" | "center";
-};
+type Props = { eyebrow: string; title: string; description?: string };
 
-export function SectionHeading({ eyebrow, title, description, align = "left" }: Props) {
+export function SectionHeading({ eyebrow, title, description }: Props) {
   return (
-    <Reveal className={align === "center" ? "text-center" : ""}>
-      {eyebrow ? (
-        <p className="text-xs font-medium uppercase tracking-[0.22em] text-accent-300">
+    <Reveal className="section-heading">
+      <div>
+        <p className="eyebrow">
+          <span className="section-mark" aria-hidden />
           {eyebrow}
         </p>
-      ) : null}
-      <h2 className="mt-3 font-display text-3xl font-semibold sm:text-4xl md:text-5xl">
-        {title}
-      </h2>
-      {description ? (
-        <p
-          className={`mt-4 max-w-xl text-sm leading-7 text-fg-muted md:text-base ${
-            align === "center" ? "mx-auto" : ""
-          }`}
-        >
-          {description}
-        </p>
-      ) : null}
+        <h2>{title}</h2>
+      </div>
+      {description && <p className="section-description">{description}</p>}
     </Reveal>
   );
 }

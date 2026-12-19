@@ -1,8 +1,7 @@
-# Kushagra Singh — Portfolio
+# Kushagra Singh — The Control Plane
 
-Personal portfolio built with **Next.js 15 (App Router)**, **React 19**, **TypeScript** and
-**Tailwind CSS v4**. Zero runtime UI dependencies — animations are plain CSS plus one
-`IntersectionObserver` hook, so the bundle stays small and the build stays boring.
+Personal portfolio built with **Next.js 16 (App Router)**, **React 19**, **TypeScript** and
+**Tailwind CSS v4**. The interactive Kubernetes topology uses SVG, CSS and React state. The terminal and browser-only cluster simulator load on demand. Fonts are self-hosted so builds do not require a font service.
 
 ## Local development
 
@@ -23,10 +22,10 @@ Open http://localhost:3000.
 
 ## Editing content
 
-All copy lives in two files — no need to touch components:
+Core portfolio content lives in two files:
 
 - `src/lib/site.ts` — name, role, email, social links, nav items
-- `src/lib/data.ts` — open-source contributions, projects, achievements, skills, education
+- `src/lib/data.ts` — open-source contributions and PR links, project architecture, achievements, skills, education
 
 ## Deploying to Vercel
 
@@ -49,9 +48,10 @@ functions and no external API calls at runtime.
 
 ## Notes / things to personalise
 
-- **Avatar** is a monogram (`KS`) rather than a photo. To use a real photo, drop it in
-  `public/` and swap the `Avatar` component in `src/components/Hero.tsx` for `next/image`.
-- **Project cards** link straight to their GitHub repos via the `repo` field in
-  `src/lib/data.ts`. Add a project by appending to the `projects` array.
+- **Avatar** is loaded from `public/avatar.jpg` in the About section.
+- **Projects** link to their GitHub repositories and display the architecture defined in `src/lib/data.ts`. Add a project with its architecture to the `projects` array.
+- **Pull request status** is a verified snapshot. Update the status and verification date when refreshing contribution information.
+- **Résumé** is a print-friendly summary at `/resume`, generated from portfolio content.
+- **Playground** is a client-side simulation with no connection to live infrastructure.
 - **OG image**: add `src/app/opengraph-image.png` (1200×630) and Next.js will wire it up
   automatically.

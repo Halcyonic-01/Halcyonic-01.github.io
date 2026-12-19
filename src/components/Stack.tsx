@@ -1,66 +1,167 @@
+"use client";
+
+import { useState } from "react";
 import { skills } from "@/lib/data";
-import { Monogram } from "./Nav";
+import { SectionHeading } from "./SectionHeading";
+import { ArrowUpRight } from "./icons";
 import { Reveal } from "./Reveal";
 
+const layers = [
+  {
+    title: "Development",
+    icon: "</>",
+    tech: [...skills[0].items, ...skills[1].items, "MySQL", "PostgreSQL"],
+    description:
+      "Application and service development, from Go-based Kubernetes tooling to Python backends and TypeScript interfaces.",
+    proof: "Chronicle, DriftScope, Editon",
+    href: "#work",
+  },
+  {
+    title: "Containerization",
+    icon: "▣",
+    tech: ["Docker", "Docker Compose"],
+    description:
+      "Package services into reproducible containers and orchestrate multi-service local environments.",
+    proof: "DriftScope’s Dockerized API, database and monitoring services",
+    href: "#work",
+  },
+  {
+    title: "CI/CD",
+    icon: "↳",
+    tech: ["Git", "GitHub Actions", "Argo CD"],
+    description:
+      "Automate checks and releases, use quality gates for regressions and explore GitOps-based deployment workflows.",
+    proof: "DriftScope quality gate and Chronicle GitOps integration",
+    href: "#work",
+  },
+  {
+    title: "Orchestration",
+    icon: "⬡",
+    tech: ["Kubernetes", "kind", "Volcano"],
+    description:
+      "Manage declarative workloads, reason about pod placement, dependency graphs and reconciliation.",
+    proof: "Chronicle and upstream Volcano scheduler work",
+    href: "#open-source",
+  },
+  {
+    title: "Infrastructure as Code",
+    icon: "▧",
+    tech: ["Terraform"],
+    description:
+      "Describe infrastructure as versioned configuration, making environments repeatable and reviewable.",
+    proof: "Chronicle EKS demo infrastructure",
+    href: "#work",
+  },
+  {
+    title: "Cloud infrastructure",
+    icon: "☁",
+    tech: ["AWS", "EKS", "Networking"],
+    description:
+      "Explore managed Kubernetes infrastructure and its underlying networking and deployment requirements through documented demo environments.",
+    proof: "Chronicle Terraform EKS demo",
+    href: "#work",
+  },
+  {
+    title: "Observability",
+    icon: "⌁",
+    tech: ["Prometheus", "Grafana", "Loki"],
+    description:
+      "Connect metrics, alerts and logs with workload state to understand incidents and detect regressions.",
+    proof: "Chronicle event collection and DriftScope quality monitoring",
+    href: "#work",
+  },
+];
+
 export function Stack() {
+  const [active, setActive] = useState(3);
+  const layer = layers[active];
   return (
-    <section id="about" className="relative scroll-mt-24 overflow-hidden py-20 md:py-28">
-      <div className="container-page relative z-10">
-        <Reveal className="mx-auto max-w-3xl text-center">
-          <p className="font-display text-xl leading-relaxed sm:text-2xl md:text-3xl md:leading-[1.45]">
-            I&apos;m currently looking to join a{" "}
-            <span className="text-gradient">cross-functional team</span> that values shipping
-            carefully — where correctness, accessibility and the person on the other end of
-            the screen actually matter.
-          </p>
-        </Reveal>
-
-        <div className="mt-12 flex flex-col items-center gap-5">
-          {skills.map((group, i) => (
-            <Reveal key={group.group} delay={i * 100} className="w-full">
-              <ul className="flex flex-wrap items-center justify-center gap-2.5">
-                {group.items.map((item) => (
-                  <li key={item}>
-                    <span className="glass inline-flex items-center rounded-full px-4 py-2 text-xs font-medium text-fg-muted transition-colors hover:text-fg sm:text-sm">
-                      {item}
+    <section id="about" className="site-section stack-section">
+      <div className="container-page">
+        <SectionHeading
+          eyebrow="Technology architecture"
+          title="From commit to cluster."
+          description="My stack is a connected system. Explore the layers that take an idea from code to a running, observable workload."
+        />
+        <Reveal className="stack-layout">
+          <div className="stack-diagram">
+            <div className="panel-bar">
+              <span>
+                <span className="status-dot" /> Delivery architecture
+              </span>
+              <span>Inspect a layer</span>
+            </div>
+            <div className="layer-list">
+              {layers.map((item, index) => (
+                <div key={item.title} className="layer-wrap">
+                  <button
+                    type="button"
+                    aria-pressed={active === index}
+                    onClick={() => setActive(index)}
+                    className={`layer-button ${active === index ? "layer-active" : ""}`}
+                  >
+                    <span className="layer-icon" aria-hidden>
+                      {item.icon}
                     </span>
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-          ))}
-        </div>
-
-        <Orb />
+                    <span className="layer-name">{item.title}</span>
+                    <span className="layer-preview">
+                      {item.tech.slice(0, 3).join(" · ")}
+                    </span>
+                    <span className="layer-chevron" aria-hidden>
+                      ↗
+                    </span>
+                  </button>
+                  {active === index && (
+                    <LayerInspector
+                      layer={layer}
+                      className="mobile-layer-inspector"
+                    />
+                  )}
+                  {index < layers.length - 1 && (
+                    <span className="layer-connector" aria-hidden />
+                  )}
+                </div>
+              ))}
+            </div>
+            <div className="panel-footer">
+              <span>Source → delivery → runtime → feedback</span>
+            </div>
+          </div>
+          <LayerInspector layer={layer} className="desktop-layer-inspector" />
+        </Reveal>
       </div>
     </section>
   );
 }
 
-/** The glowing monogram with its dashed orbital rings, straight from the design. */
-function Orb() {
+function LayerInspector({
+  layer,
+  className,
+}: {
+  layer: (typeof layers)[number];
+  className: string;
+}) {
   return (
-    <div className="relative mx-auto mt-20 flex h-64 w-full max-w-3xl items-center justify-center md:mt-28 md:h-80">
-      <div
-        className="animate-pulse-glow absolute h-56 w-56 rounded-full bg-accent-500/45 blur-[70px] md:h-72 md:w-72"
-        aria-hidden
-      />
-
-      {/* Orbit rings — flattened circles, tilted, slowly rotating */}
-      <div
-        aria-hidden
-        className="animate-spin-slow absolute h-[22rem] w-[22rem] rounded-full border border-dashed border-[var(--color-line-strong)] md:h-[34rem] md:w-[34rem]"
-        style={{ transform: "rotateX(72deg)" }}
-      />
-      <div
-        aria-hidden
-        className="animate-spin-slower absolute h-[17rem] w-[17rem] rounded-full border border-dashed border-[var(--color-line)] md:h-[26rem] md:w-[26rem]"
-        style={{ transform: "rotateX(72deg) rotateZ(24deg)" }}
-      />
-
-      <div className="animate-float relative flex h-28 w-28 items-center justify-center rounded-full bg-[radial-gradient(circle_at_50%_40%,rgba(192,132,252,0.55),rgba(109,40,217,0.18)_60%,transparent_72%)] md:h-36 md:w-36">
-        <Monogram className="h-14 w-14 md:h-20 md:w-20" />
+    <aside className={`stack-inspector ${className}`} aria-live="polite">
+      <p className="micro">
+        <span className="status-dot" /> Layer inspector
+      </p>
+      <div className="large-layer-icon" aria-hidden>
+        {layer.icon}
       </div>
-    </div>
+      <h3>{layer.title}</h3>
+      <p>{layer.description}</p>
+      <div className="tech-list">
+        {layer.tech.map((tech) => (
+          <span key={tech}>{tech}</span>
+        ))}
+      </div>
+      <div className="stack-proof">
+        <span className="micro">In practice</span>
+        <a href={layer.href}>
+          {layer.proof} <ArrowUpRight />
+        </a>
+      </div>
+    </aside>
   );
 }

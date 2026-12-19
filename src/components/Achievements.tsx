@@ -1,55 +1,72 @@
+import Image from "next/image";
 import { achievements, education } from "@/lib/data";
-import { TrophyIcon } from "./icons";
+import { site } from "@/lib/site";
+import { ArrowUpRight } from "./icons";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
 
 export function Achievements() {
   return (
-    <section className="relative py-20 md:py-28">
-      <div className="container-page relative z-10">
-        <SectionHeading
-          eyebrow="Hackathons"
-          title="Achievements"
-          description="Three podium finishes across 255 competing teams in 2025."
-        />
-
-        <ol className="mt-12 grid gap-5 md:grid-cols-3">
-          {achievements.map((item, i) => (
-            <Reveal
-              key={item.event}
-              delay={i * 90}
-              as="li"
-              className="glass group flex h-full flex-col rounded-[var(--radius-card)] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--color-line-strong)]"
-            >
-              <div className="flex items-center justify-between">
-                <span className="font-display text-2xl font-semibold text-gradient">
-                  {item.place}
-                </span>
-                <TrophyIcon className="h-5 w-5 text-accent-300/70" />
-              </div>
-              <h3 className="mt-4 text-base font-semibold text-fg">{item.event}</h3>
-              <p className="mt-1 text-xs text-fg-subtle">{item.host}</p>
-              <p className="mt-3 flex-1 text-[13px] leading-6 text-fg-muted">{item.detail}</p>
-              <p className="mt-4 text-xs uppercase tracking-[0.14em] text-accent-300/70">
-                {item.date}
-              </p>
-            </Reveal>
-          ))}
-        </ol>
-
-        <Reveal delay={120}>
-          <div className="glass mt-6 flex flex-col gap-2 rounded-[var(--radius-card)] p-6 sm:flex-row sm:items-center sm:justify-between">
+    <section id="profile" className="site-section profile-section">
+      <div className="container-page">
+        <SectionHeading eyebrow="About me" title="The engineer behind it." />
+        <div className="profile-layout">
+          <Reveal className="profile-intro">
+            <Image
+              src="/avatar.jpg"
+              width={192}
+              height={192}
+              sizes="(max-width: 600px) 100px, 160px"
+              alt={`Portrait of ${site.name}`}
+              className="profile-photo"
+            />
             <div>
-              <p className="text-xs uppercase tracking-[0.22em] text-accent-300">Education</p>
-              <h3 className="mt-2 text-base font-semibold text-fg">{education.school}</h3>
-              <p className="mt-1 text-sm text-fg-muted">{education.degree}</p>
+              <h3>{site.name}</h3>
+              <p>
+                I&apos;m looking to join a cross-functional team that values
+                correctness, accessibility, reliable delivery and the person on
+                the other end of the screen.
+              </p>
+              <p>
+                I gravitate toward engineering problems that are hard to get
+                right, and care about performance, maintainability and software
+                that lasts.
+              </p>
+              <a className="text-link" href="/resume">
+                View résumé <ArrowUpRight />
+              </a>
             </div>
-            <div className="text-sm text-fg-muted sm:text-right">
-              <p>{education.period}</p>
-              <p className="text-fg-subtle">{education.location}</p>
-            </div>
+          </Reveal>
+          <Reveal className="education">
+            <p className="micro">Education</p>
+            <h3>{education.school}</h3>
+            <p>{education.degree}</p>
+            <span>
+              {education.period} · {education.location}
+            </span>
+          </Reveal>
+        </div>
+        <Reveal className="achievements">
+          <div className="achievements-heading">
+            <h3>Hackathon results</h3>
+            <p>2025</p>
           </div>
+          {achievements.map((item) => (
+            <div className="achievement-row" key={item.event}>
+              <strong>{item.place}</strong>
+              <div>
+                <h4>{item.event}</h4>
+                <p>
+                  {item.host} · {item.detail}
+                </p>
+              </div>
+              <span>{item.date}</span>
+            </div>
+          ))}
         </Reveal>
+        <blockquote className="profile-quote">
+          “Talk is cheap. Show me the code.” <cite>— Linus Torvalds</cite>
+        </blockquote>
       </div>
     </section>
   );

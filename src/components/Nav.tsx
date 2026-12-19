@@ -1,138 +1,163 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
+import { useEffect, useRef, useState } from "react";
 import { navLinks, site } from "@/lib/site";
 import { GitHubIcon } from "./icons";
 
-export function Nav() {
-  const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
+const Terminal = dynamic(
+  () => import("./Terminal").then((module) => module.Terminal),
+  { ssr: false },
+);
 
+export function Nav() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [terminalOpen, setTerminalOpen] = useState(false);
+  const [active, setActive] = useState("#top");
+  const terminalTrigger = useRef<HTMLButtonElement>(null);
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onKey = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        setMenuOpen(false);
+        setTerminalOpen((value) => !value);
+      }
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    const sections = ["#top", ...navLinks.map((link) => link.href)];
+    const onScroll = () => {
+      const current = sections
+        .filter(
+          (id) =>
+            (document.querySelector(id)?.getBoundingClientRect().top ??
+              Infinity) <= 160,
+        )
+        .at(-1);
+      const atBottom =
+        window.scrollY + window.innerHeight >=
+        document.documentElement.scrollHeight - 3;
+      setActive(atBottom ? "#contact" : (current ?? "#top"));
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  // Lock body scroll while the mobile sheet is open.
-  useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
     return () => {
-      document.body.style.overflow = "";
+      document.removeEventListener("keydown", onKey);
+      window.removeEventListener("scroll", onScroll);
     };
-  }, [open]);
-
+  }, []);
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "border-b border-[var(--color-line)] bg-[rgba(6,3,12,0.72)] backdrop-blur-xl"
-          : "border-b border-transparent"
-      }`}
-    >
-      <nav
-        aria-label="Primary"
-        className="container-page flex h-16 items-center justify-between md:h-20"
-      >
+    <header className="site-header">
+      <nav className="container-page nav-inner" aria-label="Primary">
         <a
+          className="brand"
           href="#top"
-          className="group flex items-center gap-2.5"
-          aria-label={`${site.name} — back to top`}
+          aria-label={`${site.name}, home`}
+          onClick={() => setMenuOpen(false)}
         >
-          <Monogram className="h-8 w-8 transition-transform duration-300 group-hover:scale-110" />
-          <span className="font-display text-sm font-medium tracking-tight text-fg md:text-base">
-            {site.name}
+          <Monogram />
+          <span>
+            ks<span className="brand-accent">.</span>
+            <span className="brand-name"> / control-plane</span>
           </span>
         </a>
-
-        <ul className="hidden items-center gap-8 md:flex">
+        <ul className="desktop-nav">
           {navLinks.map((link) => (
             <li key={link.href}>
               <a
+                className={active === link.href ? "nav-active" : ""}
+                aria-current={active === link.href ? "location" : undefined}
                 href={link.href}
-                className="relative text-sm text-fg-muted transition-colors hover:text-fg after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-0 after:bg-accent-300 after:transition-all after:duration-300 hover:after:w-full"
               >
                 {link.label}
               </a>
             </li>
           ))}
-          <li>
-            <a
-              href={site.socials.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub profile"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--color-line)] text-fg-muted transition-all hover:border-[var(--color-line-strong)] hover:text-fg"
-            >
-              <GitHubIcon className="h-4 w-4" />
-            </a>
-          </li>
         </ul>
-
-        <button
-          type="button"
-          onClick={() => setOpen((v) => !v)}
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-          aria-label={open ? "Close menu" : "Open menu"}
-          className="flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--color-line)] md:hidden"
-        >
-          <span className="relative block h-3 w-4">
-            <span
-              className={`absolute left-0 block h-px w-4 bg-fg transition-all duration-300 ${
-                open ? "top-1.5 rotate-45" : "top-0"
-              }`}
-            />
-            <span
-              className={`absolute left-0 block h-px w-4 bg-fg transition-all duration-300 ${
-                open ? "top-1.5 -rotate-45" : "top-3"
-              }`}
-            />
-          </span>
-        </button>
+        <div className="nav-actions">
+          <a
+            className="nav-github"
+            href={site.socials.github}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="GitHub profile"
+          >
+            <GitHubIcon />
+          </a>
+          <button
+            ref={terminalTrigger}
+            type="button"
+            className="terminal-trigger"
+            onClick={() => {
+              setMenuOpen(false);
+              setTerminalOpen(true);
+            }}
+          >
+            <span className="terminal-symbol" aria-hidden>
+              ›_
+            </span>
+            <span>Terminal</span>
+            <kbd>⌘ K</kbd>
+          </button>
+          <button
+            type="button"
+            className="menu-toggle"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            onClick={() => setMenuOpen(!menuOpen)}
+          >
+            {menuOpen ? "×" : "☰"}
+          </button>
+        </div>
       </nav>
-
-      <div
+      <nav
         id="mobile-menu"
-        hidden={!open}
-        className="border-t border-[var(--color-line)] bg-[rgba(6,3,12,0.95)] backdrop-blur-xl md:hidden"
+        className="mobile-nav"
+        aria-label="Mobile navigation"
+        hidden={!menuOpen}
       >
-        <ul className="container-page flex flex-col py-4">
-          {navLinks.map((link) => (
-            <li key={link.href}>
-              <a
-                href={link.href}
-                onClick={() => setOpen(false)}
-                className="block py-3 text-base text-fg-muted transition-colors hover:text-fg"
-              >
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
+        {navLinks.map((link) => (
+          <a
+            key={link.href}
+            href={link.href}
+            onClick={() => setMenuOpen(false)}
+          >
+            {link.label}
+          </a>
+        ))}
+      </nav>
+      {terminalOpen && (
+        <Terminal
+          onClose={() => {
+            setTerminalOpen(false);
+            terminalTrigger.current?.focus({ preventScroll: true });
+          }}
+        />
+      )}
     </header>
   );
 }
 
 export function Monogram({ className = "" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 40 40" className={className} aria-hidden>
-      <defs>
-        <linearGradient id="mono-grad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="var(--color-accent-200)" />
-          <stop offset="100%" stopColor="var(--color-accent-500)" />
-        </linearGradient>
-      </defs>
+    <svg
+      viewBox="0 0 40 40"
+      className={`monogram ${className}`}
+      fill="none"
+      aria-hidden="true"
+    >
       <path
-        d="M26 9H14l8 11-8 11h12"
-        fill="none"
-        stroke="url(#mono-grad)"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
+        d="M20 3 36 12v16L20 37 4 28V12Z"
+        stroke="currentColor"
+        strokeWidth="1.5"
       />
+      <path
+        d="m4 12 16 9 16-9M20 21v16M12 8l16 9"
+        stroke="currentColor"
+        strokeWidth="1.5"
+      />
+      <path d="M14 16v9l6 3" stroke="currentColor" strokeWidth="2" />
     </svg>
   );
 }

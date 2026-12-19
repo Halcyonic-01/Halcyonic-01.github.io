@@ -17,12 +17,9 @@ export const site = {
   location: "Bengaluru, Karnataka, India",
   email: "skushagra589@gmail.com",
   phone: "+91 95802 03565",
-  url:
-    process.env.NEXT_PUBLIC_SITE_URL ??
-    vercelUrl ??
-    "http://localhost:3000",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? vercelUrl ?? "http://localhost:3000",
   description:
-    "Kushagra Singh — Software Engineer building developer tools, medical imaging software and open-source infrastructure. Python, TypeScript, Go, Next.js, Docker & Kubernetes.",
+    "Kushagra Singh — Software engineer and open-source contributor interested in DevOps, platform engineering, Kubernetes and cloud infrastructure. Explore Chronicle, DriftScope, Editon and upstream CNCF contributions.",
   socials: {
     github: "https://github.com/Halcyonic-01",
     linkedin: "https://www.linkedin.com/in/kushagra-singh-47b0a532a/",
@@ -32,8 +29,10 @@ export const site = {
 } as const;
 
 export const navLinks = [
-  { href: "#open-source", label: "Open Source" },
-  { href: "#work", label: "Work" },
-  { href: "#about", label: "About" },
+  { href: "#about", label: "Stack" },
+  { href: "#work", label: "Projects" },
+  { href: "#open-source", label: "Open source" },
+  { href: "#playground", label: "Playground" },
+  { href: "#profile", label: "About" },
   { href: "#contact", label: "Contact" },
 ] as const;

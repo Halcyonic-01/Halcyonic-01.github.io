@@ -1,94 +1,133 @@
 import { openSource } from "@/lib/data";
-import { ArrowUpRight, iconMap } from "./icons";
+import { site } from "@/lib/site";
+import { ArrowUpRight, GitHubIcon } from "./icons";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
 
 export function OpenSource() {
   return (
-    <section id="open-source" className="relative scroll-mt-24 py-20 md:py-28">
-      <div
-        className="glow left-1/2 top-1/3 h-[30rem] w-[30rem] -translate-x-1/2 bg-accent-700/15"
-        aria-hidden
-      />
-      <div className="container-page relative z-10">
+    <section id="open-source" className="site-section oss-section">
+      <div className="container-page">
         <SectionHeading
-          eyebrow="Contributions"
-          title="Open Source"
-          description="Merged fixes in production codebases used by researchers, transit agencies and hospitals."
+          eyebrow="Upstream contributions"
+          title="Building in the open."
+          description="Fixes and engineering work across CNCF projects and open-source codebases in use by research, transit and medical imaging communities."
         />
-
-        <div className="mt-12 grid gap-5 sm:grid-cols-2">
-          {openSource.map((item, i) => {
-            const Icon = iconMap[item.icon];
-            return (
-              <Reveal
-                key={item.project}
-                delay={i * 90}
-                as="article"
-                className={`group glass relative overflow-hidden rounded-[var(--radius-card)] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--color-line-strong)] md:p-7 ${
-                  i === openSource.length - 1 && openSource.length % 2 === 1
-                    ? "sm:col-span-2"
-                    : ""
-                }`}
-              >
-                <div
-                  className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-accent-500/20 blur-3xl transition-opacity duration-500 group-hover:bg-accent-400/30"
-                  aria-hidden
-                />
-
-                <div className="relative flex items-start gap-4">
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[var(--color-line)] bg-accent-600/10 text-accent-200">
-                    <Icon className="h-6 w-6" />
+        <div className="oss-layout">
+          <aside className="git-sidebar">
+            <div className="git-sidebar-head">
+              <GitHubIcon />
+              <span>Halcyonic-01</span>
+            </div>
+            <p>Selected upstream work</p>
+            <div className="git-repos">
+              {openSource.map((item) => (
+                <a
+                  key={item.project}
+                  href={`#contribution-${item.project.toLowerCase().replaceAll(" ", "-")}`}
+                >
+                  <span className="git-branch-icon" aria-hidden>
+                    ⑂
                   </span>
-
-                  <div className="min-w-0 flex-1">
-                    <h3 className="text-lg font-semibold text-fg">{item.project}</h3>
-                    <p className="mt-0.5 text-xs uppercase tracking-[0.14em] text-accent-300/80">
-                      {item.org}
-                    </p>
-                  </div>
-
-                  <a
-                    href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`${item.project} on GitHub`}
-                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--color-line)] text-fg-subtle transition-colors hover:border-[var(--color-line-strong)] hover:text-fg"
-                  >
-                    <ArrowUpRight className="h-4 w-4" />
-                  </a>
+                  {item.project}
+                  <span aria-hidden>↓</span>
+                </a>
+              ))}
+            </div>
+            <a
+              className="text-link"
+              href={`${site.socials.github}?tab=overview`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              GitHub profile <ArrowUpRight />
+            </a>
+            <a
+              className="text-link"
+              href="https://github.com/search?q=author%3AHalcyonic-01+is%3Apr&type=pullrequests"
+              target="_blank"
+              rel="noreferrer"
+            >
+              All pull requests <ArrowUpRight />
+            </a>
+            <p className="git-note">PR status verified Dec 20, 2026.</p>
+          </aside>
+          <div className="contribution-timeline">
+            {openSource.map((item, index) => (
+              <Reveal
+                as="article"
+                key={item.project}
+                className="contribution"
+                delay={index > 0 ? 60 : 0}
+              >
+                <div className="timeline-node" aria-hidden>
+                  <span />
                 </div>
-
-                <p className="relative mt-5 text-sm leading-6 text-fg">{item.summary}</p>
-
-                <ul className="relative mt-4 space-y-2.5">
-                  {item.bullets.map((bullet) => (
-                    <li
-                      key={bullet.slice(0, 40)}
-                      className="flex gap-3 text-[13px] leading-6 text-fg-muted"
+                <div
+                  className="contribution-body"
+                  id={`contribution-${item.project.toLowerCase().replaceAll(" ", "-")}`}
+                >
+                  <div className="contribution-heading">
+                    <div>
+                      <p className="micro">{item.org}</p>
+                      <h3>{item.project}</h3>
+                    </div>
+                    <a
+                      className="icon-link"
+                      href={item.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`${item.project} repository`}
                     >
-                      <span
-                        className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-accent-400"
-                        aria-hidden
-                      />
-                      {bullet}
-                    </li>
-                  ))}
-                </ul>
-
-                <ul className="relative mt-6 flex flex-wrap gap-2">
-                  {item.stack.map((tech) => (
-                    <li
-                      key={tech}
-                      className="rounded-full border border-[var(--color-line)] px-3 py-1 text-[11px] text-fg-muted"
-                    >
-                      {tech}
-                    </li>
-                  ))}
-                </ul>
+                      <ArrowUpRight />
+                    </a>
+                  </div>
+                  <p className="contribution-summary">{item.summary}</p>
+                  <div className="pr-list">
+                    {item.pullRequests.map((pr) => (
+                      <a
+                        key={pr.href}
+                        href={pr.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="pr-row"
+                      >
+                        <span
+                          className={`pr-status ${pr.status === "Merged" ? "pr-merged" : "pr-open"}`}
+                        >
+                          <span aria-hidden>
+                            {pr.status === "Merged" ? "⤫" : "⑂"}
+                          </span>{" "}
+                          {pr.status}
+                        </span>
+                        <span className="pr-title">
+                          #{pr.number} {pr.title}
+                        </span>
+                        <span className="pr-date">{pr.date}</span>
+                        <ArrowUpRight />
+                      </a>
+                    ))}
+                  </div>
+                  <details className="contribution-details">
+                    <summary>
+                      Engineering notes{" "}
+                      <span aria-hidden className="details-plus" />
+                    </summary>
+                    <ul>
+                      {item.bullets.map((bullet) => (
+                        <li key={bullet}>{bullet}</li>
+                      ))}
+                    </ul>
+                    <div className="tech-list">
+                      {item.stack.map((tech) => (
+                        <span key={tech}>{tech}</span>
+                      ))}
+                    </div>
+                  </details>
+                </div>
               </Reveal>
-            );
-          })}
+            ))}
+          </div>
         </div>
       </div>
     </section>
